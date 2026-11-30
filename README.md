@@ -24,6 +24,23 @@ A lightweight system monitoring tool. CPU, RAM, GPU, Disk, Network, Docker, and 
 - **Processes** — top processes sorted by CPU usage, with RSS and PSS memory (PSS is Linux-only)
 - **Docker** — container CPU%, memory, network I/O (auto-detect, hidden if no containers)
 
+## Quick install (TUI)
+
+Linux and macOS, amd64/arm64. Downloads the binary from the latest GitHub release, verifies its checksum and installs it to `/usr/local/bin`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ogak-github/cscom_go/main/get.sh | sh
+```
+
+Pin a version or install without sudo:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ogak-github/cscom_go/main/get.sh | CSCOM_VERSION=v0.1.1 sh
+curl -fsSL https://raw.githubusercontent.com/ogak-github/cscom_go/main/get.sh | CSCOM_INSTALL_DIR=~/.local/bin sh
+```
+
+This installs only the TUI. For the web dashboard + systemd service, see [Deploy](#deploy).
+
 ## Development
 
 ### Prerequisites
@@ -154,6 +171,7 @@ cscom/
 ├── web/
 │   ├── index.html               # Dashboard frontend
 │   └── login.html               # Login page
+├── get.sh                       # curl | sh installer (TUI, from GitHub releases)
 ├── install.sh
 ├── uninstall.sh
 ├── release.sh                   # Builds the TUI binary for a GitHub release
