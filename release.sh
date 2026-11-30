@@ -14,7 +14,7 @@ fi
 DIST="dist/$VERSION"
 rm -rf "$DIST" && mkdir -p "$DIST"
 
-# darwin builds lack GPU, fan, PSS and CPU temp (those read /sys, /proc or need CGO)
+# darwin builds lack GPU, fan and PSS (those read /sys or /proc); CPU temp works on Apple Silicon only
 for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
   os="${target%/*}" arch="${target#*/}"
   echo "→ Building $target…"
